@@ -1,0 +1,36 @@
+name: exec-bits
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  scripts-executable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify skill scripts are executable in git
+        run: |
+          set -euo pipefail
+
+          found=0
+          bad=0
+          while IFS= read -r -d '' entry; do
+            read -r mode _sha _stage path <<<"$entry"
+            found=$((found + 1))
+            if [[ "$mode" != "100755" ]]; then
+              echo "::error file=$path::expected git mode 100755, found $mode"
+              echo "not executable: $path ($mode)"
+              bad=1
+            else
+              echo "ok: $path"
+            fi
+          done < <(git ls-files -s -z -- 'skills/*/scripts/*.sh')
+
+          if [[ "$found" -eq 0 ]]; then
+            echo "::error::no shell scripts found under skills/*/scripts/"
+            exit 1
+          fi
+
+          exit "$bad"
