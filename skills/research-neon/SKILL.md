@@ -175,10 +175,10 @@ Save raw answers to disk as you go; do not rely on scrollback:
 ardia browse read -s main --out /tmp/research-neon/q1.md
 ```
 
-For many answers in one conversation, extract the response blocks as rows:
+For many answers in one conversation, extract the response blocks as rows (one JSON object per line):
 
 ```bash
-ardia browse query 'model-response, .response-container' --fields text --out /tmp/research-neon/answers.json
+ardia browse query 'model-response' > /tmp/research-neon/answers.jsonl
 ```
 
 Verify the capture: the file must be non-empty and contain the Sources section. If not, re-read with `read --scroll`.
