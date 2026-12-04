@@ -34,8 +34,6 @@ cp -r skills/swarm ~/.agents/skills/swarm
 
 **Never run either against proprietary code, `.env` files, credentials, private keys, internal URLs, or customer data.** If the work is confidential, use `swarm` (ZDR-enforced) instead.
 
-`research-neon` drives the user's own Gemini session through Ardia, so every query goes to Google. Keep secrets and unreleased proprietary material out of research prompts.
-
 ## License
 
 [MIT](LICENSE)
