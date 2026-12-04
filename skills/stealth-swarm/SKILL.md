@@ -46,6 +46,8 @@ Output is a JSON array of ready targets:
 ]
 ```
 
+Only chat/completions-capable models are emitted: image, video, audio, speech, embedding, and reranking models are filtered out, since a worker dispatched to one will fail. Set `INCLUDE_NON_CHAT=1` to disable that filter.
+
 Requirements: `bash`, `jq`, and whichever credentials the gateways need (`AI_GATEWAY_API_KEY`, `CF_ACCOUNT_ID`, `CF_GATEWAY_ID`, `CF_AIG_TOKEN`). Providers without credentials are skipped silently — an empty pool means no `$0` endpoint is currently reachable; stop and report instead of inventing one.
 
 ## Task Decomposition

@@ -1,4 +1,4 @@
-# swarm-skills
+# skills
 
 Agent skills for parallel subagent orchestration: one privacy-first, one `$0`-first.
 
@@ -10,13 +10,13 @@ Agent skills for parallel subagent orchestration: one privacy-first, one `$0`-fi
 ## Install
 
 ```bash
-npx skills add hyperdevstuff/swarm-skills
+npx skills add hyperdevstuff/skills
 ```
 
 Install a single skill:
 
 ```bash
-npx skills add hyperdevstuff/swarm-skills --skill swarm
+npx skills add hyperdevstuff/skills --skill swarm
 ```
 
 Or copy it manually:
