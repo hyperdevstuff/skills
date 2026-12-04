@@ -33,11 +33,13 @@ ardia browse open https://gemini.google.com/app --read
 ardia browse snapshot -i
 ```
 
-Then open the picker and select Neon + High. Prefer role/name targeting over refs:
+**Signed-out check (observed):** an unauthenticated session shows `Sign in` buttons, a textbox named `Enter a prompt for Gemini`, and a mode picker labelled `Open mode picker, currently Auto` — but **no model chip**. The mode picker is *not* the model picker: `Auto` / `Chat` / `Task` are task modes, not the model. If you see only that, stop and ask the user to sign in.
+
+Once signed in, open the model picker and select Neon + High. Prefer role/name targeting over refs:
 
 ```bash
 ardia browse batch --bail <<'EOF'
-find role button click --name /neon|model|gemini/i
+find role button click --name /model|neon/i
 read
 EOF
 ```
@@ -115,7 +117,7 @@ If you cannot verify something, write "unverified" instead of guessing.
 
 ## Step 4 — Send
 
-Discover the composer once, then reuse the pattern. The composer is normally a `contenteditable` region:
+Discover the composer once, then reuse the pattern. On the live page it is a textbox named `Enter a prompt for Gemini` (the ref changes per load, so read it from `form`):
 
 ```bash
 ardia browse form
@@ -232,6 +234,7 @@ ardia browse close
 | --- | --- |
 | `ardia` exit 2 | Ardia not running or control disabled — ask the user to enable it. |
 | Sign-in page | Ask the user to sign in; never enter credentials. |
+| Only `Open mode picker, currently Auto` and no model chip | Signed out — the mode picker is not the model picker. Stop and ask the user to sign in. |
 | No Neon in picker | Report account/model unavailability; do not substitute silently. |
 | High not offered | Record it, continue, and state the actual effort in the report. |
 | Send button missing | `snapshot -i`, then `find role button --name /send/i`; check for a disabled state while streaming. |
@@ -241,7 +244,13 @@ ardia browse close
 
 ## Fallbacks
 
-If Ardia is unavailable, use `agent-browser` or `opencode browse` with the same workflow and the same Neon/High gate. Only fall back to plain `websearch` when no browser is available — and say in the report that answers are not from Gemini.
+If Ardia is unavailable, fall back in this order:
+
+1. **`opencode browse`** — same workflow and the same Neon/High gate.
+2. **`agent-browser`** — only if `opencode browse` cannot drive the session.
+3. **`websearch`** — only when no browser is available. Say in the report that answers are not from Gemini.
+
+Never skip the Neon/High gate just because you switched drivers.
 
 ## Pre-Flight Checklist
 
