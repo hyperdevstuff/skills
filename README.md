@@ -1,19 +1,33 @@
-# skills
+# swarm-skills
 
-Agent skills for parallel subagent orchestration.
+Agent skills for parallel subagent orchestration: one privacy-first, one `$0`-first.
 
-| Skill | Description |
-| --- | --- |
-| [`swarm`](swarm/SKILL.md) | Parallel multi-agent orchestrator using isolated git worktrees, disjoint file-ownership DAGs, and strict Zero Data Retention (ZDR) enforcement. |
-| [`stealth-swarm`](stealth-swarm/SKILL.md) | High-throughput parallel subagent orchestrator across free and stealth models on OpenCode, Vercel AI Gateway, and Cloudflare AI Gateway. |
+| Skill | Use when | Data retention |
+| --- | --- | --- |
+| [`swarm`](skills/swarm/SKILL.md) | Multi-file features, refactors, audits that need confidentiality | **ZDR required** |
+| [`stealth-swarm`](skills/stealth-swarm/SKILL.md) | OSS work, boilerplate, tests, research fan-out on free models | **Not private** |
 
 ## Install
 
-Copy a skill directory into your agent's skills folder, for example:
+```bash
+npx skills add hyperdevstuff/swarm-skills
+```
+
+Install a single skill:
 
 ```bash
-cp -r swarm ~/.config/opencode/skill/swarm
+npx skills add hyperdevstuff/swarm-skills --skill swarm
 ```
+
+Or copy it manually:
+
+```bash
+cp -r skills/swarm ~/.agents/skills/swarm
+```
+
+## ⚠️ `stealth-swarm` is not private
+
+`stealth-swarm` routes prompts to free and stealth endpoints that may log prompts and completions for evaluation and RLHF. **Never run it against proprietary code, `.env` files, credentials, private keys, internal URLs, or customer data.** If the repo is confidential, use `swarm` (ZDR-enforced) instead.
 
 ## License
 
